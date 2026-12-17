@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BlockIQ · Gợi ý nước đi</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="art/fonts.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="mobile.css" />
+    <script defer src="art/icons.js"></script>
+    <script defer src="connection.js"></script>
+    <script defer src="local-game.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="pages.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><span class="logo" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i></span
+        >Block<span>IQ</span></strong
+      >
+      <nav>
+        <button id="solver" class="active">Gợi ý</button
+        ><button id="sim">Mô phỏng</button><button id="stats">Thống kê</button>
+      </nav>
+      <div class="row">
+        <small id="online">Đang kết nối</small
+        ><button
+          id="settings"
+          data-icon="settings"
+          title="Cài đặt"
+          aria-label="Cài đặt"
+        ></button>
+      </div>
+    </header>
+    <main>
+      <div class="decor" aria-hidden="true">
+        <div class="float one mini" style="--cols: 2; --color: #ffac3d">
+          <i class="on"></i><i></i><i class="on"></i><i class="on"></i>
+        </div>
+        <div class="float two mini" style="--cols: 3; --color: #ad72f7">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i></i
+          ><i class="on"></i><i></i>
+        </div>
+        <div class="float three mini" style="--cols: 3; --color: #5489fb">
+          <i></i><i class="on"></i><i class="on"></i><i class="on"></i
+          ><i class="on"></i><i></i>
+        </div>
+        <div class="float four mini" style="--cols: 2; --color: #37c8a0">
+          <i class="on"></i><i class="on"></i><i class="on"></i
+          ><i class="on"></i>
+        </div>
+        <svg class="loop" viewBox="0 0 140 100">
+          <path
+            d="M4 85C96 90 125 5 78 22S94 102 133 23"
+            stroke-dasharray="5 7"
+          />
+        </svg>
+        <svg class="burst" viewBox="0 0 100 100">
+          <path
+            d="M30 55q8-1 9-16q0 14 11 16q-12 0-11 17Q38 56 30 55ZM58 32q8-2 10-19q0 17 13 19q-14 0-13 16q-2-16-10-16Z"
+          />
+        </svg>
+      </div>
+
+      <aside id="left">
+        <h1 id="title"></h1>
+        <p id="help" hidden></p>
+        <div id="manual">
+          <button id="drop">
+            <i data-icon="image-plus"></i><b>Tải ảnh bàn cờ</b
+            ><small>Kéo thả hoặc dán ảnh</small
+            ><span><kbd>Ctrl</kbd> + <kbd>V</kbd></span>
+          </button>
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            id="file"
+            hidden
+          />
+          <div class="scribble">Hoặc tô trực tiếp trên bàn cờ</div>
+        </div>
+        <section id="game" hidden>
+          <label>Seed<input id="seed" type="number" value="42" /></label
+          ><label
+            >Tốc độ<select id="speed">
+              <option value="900">Bình thường</option>
+              <option value="200">Nhanh</option>
+              <option value="1600">Chậm</option>
+            </select></label
+          >
+          <p id="counter"></p>
+          <button id="fresh">Ván mới</button
+          ><button id="bot" class="primary">Tự chơi</button
+          ><button id="batch">So sánh chiến thuật</button>
+        </section>
+        <div id="guide"></div>
+        <div id="tools">
+          <button id="undo">Hoàn tác</button>
+          <button id="reset">Xóa bàn</button>
+          <button id="demo">Bàn mẫu</button>
+          <button id="heat" aria-pressed="false">Bản đồ nhiệt</button>
+        </div>
+        <div id="legend" hidden>
+          Độ linh hoạt của ô trống
+          <div></div>
+          <small>Ít cách đặt　　Nhiều cách đặt</small>
+        </div>
+      </aside>
+      <section id="stage" aria-label="Bàn chơi">
+        <div class="sheet">
+          <div id="letters"></div>
+          <div id="numbers"></div>
+          <div id="board" role="group" aria-label="Bàn cờ 8 × 8"></div>
+          <div id="scanning" hidden>
+            <img id="preview" alt="Ảnh bàn cờ đang đọc" /><b>Đang đọc ảnh…</b>
+          </div>
+        </div>
+      </section>
+      <aside id="right">
+        <div id="readout" class="row">
+          <button id="points" title="Chỉnh điểm và combo">
+            <span>Điểm <b id="scoreText"></b></span
+            ><span>Combo <b id="comboText"></b></span><i data-icon="pencil"></i>
+          </button>
+          <input id="score" type="hidden" value="0" /><input
+            id="combo"
+            type="hidden"
+            value="0"
+          /><input id="miss" type="hidden" value="0" />
+        </div>
+        <div id="trayTitle">
+          <h2>Khối chờ</h2>
+          <small id="empty"></small>
+        </div>
+        <div id="hint"></div>
+        <div id="hand"></div>
+        <div id="actions" class="row">
+          <button id="strategy"></button
+          ><button id="solve" class="primary">Tìm nước đi</button>
+        </div>
+        <select id="mode" hidden>
+          <option value="balanced">Cân bằng</option>
+          <option value="combo">Duy trì combo</option>
+          <option value="score">Điểm cao</option>
+          <option value="survival">Sinh tồn</option>
+          <option value="custom">Tự thiết lập</option>
+        </select>
+        <select id="depth" hidden>
+          <option value="0">Nhanh · Lượt hiện tại</option>
+          <option value="1">Thông minh · Thêm 1 lượt</option>
+          <option value="2">Chuyên sâu · Thêm 3 lượt</option>
+        </select>
+        <button hidden id="tune"></button>
+        <div id="result" aria-live="polite"></div>
+      </aside>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="bar">
+        <h2 id="heading"></h2>
+        <button id="close" data-icon="x" aria-label="Đóng"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

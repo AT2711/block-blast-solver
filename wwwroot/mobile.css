@@ -1,0 +1,316 @@
+@media (max-width: 919px) {
+  :root {
+    --side: min(100vw - 46px, max(280px, 43svh), 440px);
+  }
+  body {
+    min-width: 0;
+  }
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 4px 14px 6px;
+    gap: 2px;
+  }
+  strong {
+    font-size: 23px;
+  }
+  .logo {
+    zoom: 0.74;
+  }
+  nav {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    background: #eff1f7;
+    border-radius: 16px;
+    padding: 3px;
+  }
+  nav button {
+    flex: 1;
+    font-size: 15px;
+    padding: 4px;
+  }
+  button,
+  #settings,
+  #close,
+  #result .pair button {
+    min-height: 44px;
+  }
+  #settings,
+  #close {
+    min-width: 44px;
+  }
+  main {
+    display: grid;
+    width: min(100% - 24px, 480px);
+    margin: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    gap: 10px;
+    padding: 10px 0 calc(28px + env(safe-area-inset-bottom));
+  }
+  aside {
+    display: contents;
+  }
+  main > #stage,
+  aside > * {
+    grid-column: 1 / -1;
+  }
+  .decor,
+  #manual .scribble,
+  #drop small,
+  #drop span,
+  #drop:before,
+  #title em:before,
+  #title em:after {
+    display: none;
+  }
+  #title {
+    order: 1;
+    grid-column: 1;
+    font-size: clamp(19px, 5.7vw, 25px);
+    letter-spacing: -0.6px;
+  }
+  #readout {
+    order: 2;
+    grid-column: 2;
+  }
+  #points {
+    gap: 8px;
+    padding: 5px 9px;
+    border-radius: 14px;
+  }
+  #points span {
+    font-size: 12px;
+  }
+  #points b {
+    font-size: 17px;
+  }
+  #points span + span {
+    padding-left: 8px;
+  }
+  #points i {
+    display: none;
+  }
+  #stage {
+    order: 3;
+    margin: 20px auto 6px;
+  }
+  #letters {
+    top: -21px;
+  }
+  #numbers {
+    left: -16px;
+  }
+  #numbers,
+  #letters {
+    font-size: 13px;
+  }
+  #board {
+    gap: clamp(3px, 1vw, 5px);
+    border-radius: 21px;
+  }
+  #trayTitle {
+    order: 4;
+    padding: 0;
+  }
+  #trayTitle h2 {
+    font-size: 18px;
+  }
+  #hand {
+    order: 5;
+    grid-template-columns: repeat(auto-fit, minmax(27%, 1fr));
+    gap: 8px;
+  }
+  #hand button {
+    height: clamp(72px, 10svh, 90px);
+    padding: 9px 2px 3px;
+    border-radius: 15px;
+  }
+  #hand small {
+    top: 4px;
+    left: 5px;
+    transform: none;
+    font-size: 12px;
+    width: 18px;
+    line-height: 18px;
+  }
+  #hand .mini {
+    --tile: min(4.3vw, 18px);
+    gap: 1px;
+  }
+  #hand .mini[data-height="4"] {
+    --tile: 13px;
+  }
+  #hand .mini[data-height="5"] {
+    --tile: 10px;
+  }
+  #hint,
+  #strategy:before {
+    display: none;
+  }
+  #strategy {
+    justify-content: center;
+  }
+  #actions {
+    order: 7;
+    margin-top: 4px;
+    grid-template-columns: 2fr 3fr;
+    gap: 8px;
+  }
+  #actions button {
+    min-height: 48px;
+    padding: 5px;
+    font-size: 16px;
+  }
+  #left #manual {
+    order: 8;
+    margin: 4px 0 0;
+  }
+  .guiding #manual {
+    display: block;
+    order: 9;
+  }
+  #drop {
+    color: #254acb;
+    min-height: 48px;
+    flex-direction: row;
+    padding: 4px;
+    gap: 8px;
+  }
+  #drop i {
+    margin: 0;
+    padding: 4px;
+    border-radius: 9px;
+  }
+  #drop .ico {
+    width: 20px;
+    height: 20px;
+  }
+  #drop b {
+    font-size: 16px;
+  }
+  #tools,
+  #legend {
+    order: 11;
+    gap: 8px;
+  }
+  #game {
+    order: 8;
+  }
+  #result {
+    order: 5;
+  }
+  #guide {
+    order: 7;
+  }
+  #steps {
+    grid-template-columns: repeat(auto-fit, minmax(27%, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .step {
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+    font-size: 13px;
+    padding: 6px;
+  }
+  .step b {
+    font-size: 16px;
+  }
+  .step em {
+    width: 22px;
+    height: 22px;
+  }
+  #steps .mini {
+    --tile: 8px;
+    gap: 1px;
+  }
+  #apply {
+    margin-top: 10px;
+    min-height: 48px;
+  }
+  #notice {
+    width: calc(100vw - 24px);
+    pointer-events: none;
+  }
+  dialog,
+  dialog:has(#library) {
+    width: min(96vw, 480px);
+    max-width: 96vw;
+    padding: 12px;
+    max-height: 92dvh;
+  }
+  dialog .bar {
+    position: sticky;
+    top: -12px;
+    background: #fffefa;
+    z-index: 2;
+    padding-block: 5px;
+  }
+  dialog h2 {
+    font-size: 19px;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+  #library {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+  }
+  #library button {
+    min-height: 52px;
+  }
+  #draw {
+    max-width: 100%;
+  }
+}
+@media (min-width: 620px) and (max-width: 919px) and (orientation: landscape) {
+  :root {
+    --side: min(44vw, 83svh);
+  }
+  header {
+    flex-wrap: nowrap;
+  }
+  nav {
+    order: 0;
+    width: 48%;
+  }
+  main {
+    width: 96%;
+    grid-template-columns: 1fr 46%;
+    column-gap: 16px;
+  }
+  main #stage {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+  aside > *,
+  #title,
+  #readout {
+    grid-column: 2;
+  }
+  #title {
+    text-align: center;
+  }
+  #title br {
+    display: none;
+  }
+  #title br + em {
+    margin-left: 5px;
+  }
+  #points span {
+    display: flex;
+    gap: 6px;
+  }
+}
+
+.step.uncertain {
+  position: relative;
+}
